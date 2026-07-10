@@ -42,11 +42,11 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser):
-    RESTAURANT = 1
+    VENDOR = 1
     CUSTOMER = 2
 
     ROLE_CHOICE = (
-        (RESTAURANT, 'Restaurant'),
+        (VENDOR, 'Restaurant'),
         (CUSTOMER, 'Customer'),
     )
 
@@ -109,4 +109,3 @@ class UserProfile(models.Model):                                # model.Model so
 
     def __str__(self):               # how the ovject will be displayed, first or last their email id will show up
         return self.user.email
-
