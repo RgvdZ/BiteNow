@@ -32,6 +32,14 @@
     <!-- Load Navbar here -->
     {% include 'includes/navbar.html' %}
 
+    
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
     <!-- Load Content here -->
     {% block content %}
         <!-- content goes here -->
