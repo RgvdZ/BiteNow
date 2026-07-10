@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -81,9 +82,17 @@ DATABASES = {
         'USER': config('DB_USER'),
         'PASSWORD': config('DB_PASSWORD'),
         'HOST': config('DB_HOST'),
+        'PORT' : config('DB_PORT'),
     }
 }
 
+
+AUTH_USER_MODEL = 'accounts.User'
+
+
+print("DB_NAME =", config("DB_NAME"))
+print("DB_USER =", config("DB_USER"))
+print("DB_PASSWORD =", config("DB_PASSWORD"))
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
@@ -124,3 +133,7 @@ STATIC_ROOT = BASE_DIR / 'static'
 STATICFILES_DIRS = [
     'OrderOnline/static'
 ]
+
+
+MEDIA_URL = 'media/'                                  #STATIC_URL, MEDIA_URL /root are special settings variable.
+MEDIA_ROOT = BASE_DIR / 'media'
