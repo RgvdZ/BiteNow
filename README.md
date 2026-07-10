@@ -1,2 +1,2 @@
 Flowchart of the project:
-<img width="804" height="849" alt="image" src="https://github.com/user-attachments/assets/2d164dfb-2390-4d0a-a28b-478254301c8d" />
+<img width="804" height="849" alt="image" src="https://drive.google.com/file/d/1Cp7nyW0N1T8HdRhEJjcLnHnGEkKR0nmX/view?usp=sharing" />
