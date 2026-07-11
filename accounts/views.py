@@ -2,6 +2,7 @@ from django.http.response import HttpResponse
 from django.shortcuts import redirect, render
 
 from vendor.forms import VendorForm
+from vendor.models import Vendor
 from .forms import UserForm
 from .models import User, UserProfile
 from django.contrib import messages, auth
@@ -36,7 +37,7 @@ def check_role_customer(user):
 def registerUser(request):
     if request.user.is_authenticated:
         messages.warning(request, "You are already logged in!")
-        return redirect('dashboard')
+        return redirect('login')
 
     elif request.method == 'POST':
         print(request.POST)
@@ -192,9 +193,12 @@ def custdashboard(request):
 
 @login_required(login_url='login')
 @user_passes_test(check_role_vendor)
-def vendordashboard(request):
-    return render(request, 'accounts/vendorDashboard.html')
-
+def vendorDashboard(request):
+    vendor = Vendor.objects.get(user=request.user)
+    context = {
+        'vendor': vendor,
+    }
+    return render(request, 'accounts/vendorDashboard.html', context)
 def logout(request):
     auth.logout(request)
     messages.info(request, 'You are logged out.')
