@@ -5,7 +5,7 @@
                     href="{% url 'vendordashboard' %}"><i class="icon-dashboard3"></i>Dashboard</a></li>
             <li class="{% if 'profile' in request.path %}active{% endif %}"><a href="{% url 'vprofile' %}"><i
                         class="icon-building"></i>My Restaurant</a></li>
-            <li class="{% if 'menu-builder' in request.path %}active{% endif %}"><a href="#"><i
+            <li class="{% if 'menu-builder' in request.path %}active{% endif %}"><a href="{% url 'menu_builder' %}"><i
                         class="icon-menu5"></i>Menu Builder</a></li>
             <li class="{% if 'opening-hour' in request.path %}active{% endif %}"><a href="#"><i
                         class="icon-menu5"></i>Opening Hours</a></li>
